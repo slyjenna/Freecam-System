@@ -2,13 +2,6 @@
 
 A free, drop-in freecam for Roblox experiences. Toggle it, fly the camera around with WASD and the mouse, and the HUD hides so you get a clean view.
 
-## Install
-
-1. In Roblox Studio, open the **Explorer**.
-2. Create a **LocalScript** inside `StarterPlayer > StarterPlayerScripts`.
-3. Paste the contents of [`src/Freecam.client.lua`](src/Freecam.client.lua) into it.
-4. Press Play.
-
 ## Controls
 
 | Key | Action |
