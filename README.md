@@ -1,7 +1,6 @@
 # Freecam System for Roblox
 
-A free, drop-in freecam for Roblox experiences. Toggle it, fly the camera around with WASD and the mouse, and the HUD hides so you get a clean view.
-
+A free, drop-in freecam for Roblox games. Toggle it with P, fly the camera around with WASD and the mouse, and the Zoom in with middle scroll!
 ## Controls
 
 | Key | Action |
@@ -15,7 +14,7 @@ A free, drop-in freecam for Roblox experiences. Toggle it, fly the camera around
 | `LeftAlt` | Slow |
 | Scroll wheel | Zoom in / out |
 
-While freecam is on, your character stops responding to movement input and the HUD is hidden. Turning it off restores both.
+While freecam is on, your character stops responding to movement input and the HUD is hidden. You are able to toggle it in the settings,
 
 ## Settings
 
