@@ -16,10 +16,11 @@ A free, drop-in freecam for Roblox experiences. Toggle it, fly the camera around
 | `P` | Toggle freecam |
 | `W` `A` `S` `D` | Move |
 | Mouse | Look around |
-| `E` / `Space` | Move up |
-| `Q` | Move down |
+| `Space` / `E` | Fly up |
+| `Ctrl` / `Q` | Fly down |
 | `LeftShift` | Boost |
-| `LeftControl` | Slow |
+| `LeftAlt` | Slow |
+| Scroll wheel | Zoom in / out |
 
 While freecam is on, your character stops responding to movement input and the HUD is hidden. Turning it off restores both.
 
@@ -32,7 +33,9 @@ Edit the values at the top of the script:
 | `TOGGLE_KEY` | `P` | Key that toggles freecam |
 | `MOVE_SPEED` | `30` | Studs per second |
 | `BOOST_MULT` | `3` | Speed multiplier while holding Shift |
-| `SLOW_MULT` | `0.25` | Speed multiplier while holding Ctrl |
+| `SLOW_MULT` | `0.25` | Speed multiplier while holding Alt |
+| `ZOOM_STEP` | `0.12` | Zoom amount per scroll tick |
+| `MIN_FOV` / `MAX_FOV` | `5` / `120` | Zoom limits (field of view) |
 | `MOUSE_SENS` | `0.003` | Mouse look sensitivity |
 | `SMOOTH` | `15` | Movement smoothing (higher is snappier) |
 | `HIDE_UI` | `true` | Hide ScreenGuis and chat while active |

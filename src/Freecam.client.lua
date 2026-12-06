@@ -1,7 +1,7 @@
 -- Freecam System
 -- Put this LocalScript in StarterPlayer > StarterPlayerScripts.
--- Press P to toggle. WASD to move, mouse to look, Q/E or Space to go down/up,
--- LeftShift to boost, LeftControl to slow.
+-- Press P to toggle. WASD to move, mouse to look, Space to fly up, Ctrl to fly down,
+-- LeftShift to boost, LeftAlt to slow, scroll wheel to zoom.
 
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
@@ -16,10 +16,13 @@ local camera = workspace.CurrentCamera
 local TOGGLE_KEY = Enum.KeyCode.P
 local MOVE_SPEED = 30
 local BOOST_MULT = 3        -- LeftShift
-local SLOW_MULT = 0.25      -- LeftControl
+local SLOW_MULT = 0.25      -- LeftAlt
 local MOUSE_SENS = 0.003
 local SMOOTH = 15
 local MAX_PITCH = math.rad(89)
+local ZOOM_STEP = 0.12      -- zoom amount per scroll tick
+local MIN_FOV = 5
+local MAX_FOV = 120
 local HIDE_UI = true
 
 -- State
@@ -27,7 +30,8 @@ local enabled = false
 local pos, targetPos = Vector3.zero, Vector3.zero
 local yaw, pitch = 0, 0
 local heldKeys = {}
-local savedCameraType, savedSubject
+local savedCameraType, savedSubject, savedFov
+local fov = 70
 local hiddenGuis = {}
 local SINK_NAME = "FreecamSink"
 local function sink() return Enum.ContextActionResult.Sink end
@@ -79,12 +83,12 @@ local function updateFreecam(dt)
 	if heldKeys[Enum.KeyCode.D] then move += right end
 	if heldKeys[Enum.KeyCode.A] then move -= right end
 	if heldKeys[Enum.KeyCode.E] or heldKeys[Enum.KeyCode.Space] then move += Vector3.yAxis end
-	if heldKeys[Enum.KeyCode.Q] then move -= Vector3.yAxis end
+	if heldKeys[Enum.KeyCode.Q] or heldKeys[Enum.KeyCode.LeftControl] or heldKeys[Enum.KeyCode.RightControl] then move -= Vector3.yAxis end
 
 	if move.Magnitude > 0 then
 		local speed = MOVE_SPEED
 		if heldKeys[Enum.KeyCode.LeftShift] then speed *= BOOST_MULT end
-		if heldKeys[Enum.KeyCode.LeftControl] then speed *= SLOW_MULT end
+		if heldKeys[Enum.KeyCode.LeftAlt] then speed *= SLOW_MULT end
 		targetPos += move.Unit * speed * dt
 	end
 
@@ -92,6 +96,7 @@ local function updateFreecam(dt)
 	camera.CameraType = Enum.CameraType.Scriptable
 	camera.CFrame = CFrame.new(pos) * orientation
 	camera.Focus = CFrame.new(pos + look)
+	camera.FieldOfView = fov
 end
 
 local function enable()
@@ -107,6 +112,8 @@ local function enable()
 
 	savedCameraType = camera.CameraType
 	savedSubject = camera.CameraSubject
+	savedFov = camera.FieldOfView
+	fov = savedFov
 	camera.CameraType = Enum.CameraType.Scriptable
 
 	ContextActionService:BindActionAtPriority(SINK_NAME, sink, false, Enum.ContextActionPriority.High.Value + 100, table.unpack(sinkKeys))
@@ -123,6 +130,7 @@ local function disable()
 	local humanoid = player.Character and player.Character:FindFirstChildOfClass("Humanoid")
 	camera.CameraType = Enum.CameraType.Custom
 	camera.CameraSubject = humanoid or savedSubject
+	camera.FieldOfView = savedFov or 70
 
 	UserInputService.MouseBehavior = Enum.MouseBehavior.Default
 	UserInputService.MouseIconEnabled = true
@@ -148,6 +156,11 @@ UserInputService.InputEnded:Connect(function(input)
 	if input.UserInputType == Enum.UserInputType.Keyboard then
 		heldKeys[input.KeyCode] = nil
 	end
+end)
+
+UserInputService.InputChanged:Connect(function(input)
+	if not enabled or input.UserInputType ~= Enum.UserInputType.MouseWheel then return end
+	fov = math.clamp(fov * (1 - input.Position.Z * ZOOM_STEP), MIN_FOV, MAX_FOV)
 end)
 
 player.CharacterAdded:Connect(disable)
